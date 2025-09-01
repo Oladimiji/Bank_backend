@@ -1,0 +1,108 @@
+### Register a new user
+@host = http://127.0.0.1:8000
+POST {{host}}/api/register/
+Content-Type: application/json
+
+{
+    "username": "Noah",
+    "email": "test@example.com",
+    "password": "Temitayo"
+}
+
+### Get a JWT token for the new user
+@host = http://127.0.0.1:8000
+POST {{host}}/api/token/
+Content-Type: application/json
+
+{
+    "username": "Ty",
+    "password": "Temitayo"
+}
+
+### Get a new refresh token
+@host = http://127.0.0.1:8000
+POST {{host}}/api/token/refresh/
+Content-Type: application/json
+
+{
+    "refresh": "YOUR_REFRESH_TOKEN_HERE"
+}
+
+
+### View the user's account details
+@host = http://127.0.0.1:8000
+@access_token = YOUR_ACCESS_TOKEN_HERE
+GET {{host}}/api/account/
+Authorization: Bearer {{access_token}}
+
+
+### Deposit money into the account
+@host = http://127.0.0.1:8000
+@access_token = YOUR_ACCESS_TOKEN_HERE
+POST {{host}}/api/deposit/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjU1OTM2LCJpYXQiOjE3NTY2NTU2MzYsImp0aSI6Ijg4ZGQzZWExYmI1MzRjMjk5Yjg3Y2Y5YjBmNTVkNGFjIiwidXNlcl9pZCI6IjQifQ.RDlYlsxDpoJOYVUVH7_KbmZatxc0Mu_S7MhYDyi_njU
+
+{
+    "amount": 500.00,
+    "description": "Initial deposit"
+}
+
+
+### View account balance after deposit
+GET {{host}}/api/account/
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjQ5OTU2LCJpYXQiOjE3NTY2NDk2NTYsImp0aSI6ImQ1ZWEyZWI3N2QxMzQ3NmNiNzMxMWZkYTczNDk0MzZjIiwidXNlcl9pZCI6IjEifQ.ahsBgsUbWN-bgFpBmbu2jo-tqRnSGnUHspWOsx79lOM
+
+### Withdraw money from the account
+POST {{host}}/api/withdrawal/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjQ5OTU2LCJpYXQiOjE3NTY2NDk2NTYsImp0aSI6ImQ1ZWEyZWI3N2QxMzQ3NmNiNzMxMWZkYTczNDk0MzZjIiwidXNlcl9pZCI6IjEifQ.ahsBgsUbWN-bgFpBmbu2jo-tqRnSGnUHspWOsx79lOM
+
+{
+    "amount": 50.00,
+    "description": "Weekly groceries"
+}
+
+### View account balance after withdrawal
+GET {{host}}/api/account/
+Authorization: Bearer 
+
+
+### Transfer money to another account
+@host = http://127.0.0.1:8000
+@sender_token = YOUR_SENDER_TOKEN_HERE
+@receiver_account_number = 58290706-a9ef-475e-93cb-d7c52b396e9b
+POST {{host}}/api/transfer/
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjU1OTM2LCJpYXQiOjE3NTY2NTU2MzYsImp0aSI6Ijg4ZGQzZWExYmI1MzRjMjk5Yjg3Y2Y5YjBmNTVkNGFjIiwidXNlcl9pZCI6IjQifQ.RDlYlsxDpoJOYVUVH7_KbmZatxc0Mu_S7MhYDyi_njU
+
+{
+    "receiver_account_number": "{{receiver_account_number}}",
+    "amount": 50.00,
+    "description": "Transfer to friend"
+}
+
+### View sender/receiver balance after debit/credit
+GET {{host}}/api/account/
+Authorization: Bearer
+
+
+### Register the Sender User
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username": "Mj",
+    "email": "sender@example.com",
+    "password": "Temitayo"
+}
+
+### Register the Receiver User
+POST http://127.0.0.1:8000/api/register/
+Content-Type: application/json
+
+{
+    "username": "Ty",
+    "email": "receiver@example.com",
+    "password": "Temitayo"
+}
