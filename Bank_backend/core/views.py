@@ -174,10 +174,13 @@ from rest_framework.permissions import IsAuthenticated
 # ... (other imports) ...
 from .models import Transaction
 from .serializers import TransactionSerializer
-
+from django_filters.rest_framework import DjangoFilterBackend
 class TransactionListView(generics.ListAPIView):
     serializer_class = TransactionSerializer
     permission_classes = [IsAuthenticated]
+    # Add these two lines for filtering
+    filter_backends = [DjangoFilterBackend]
+    filterset_fields = ['transaction_type']
 
     def get_queryset(self):
         user = self.request.user

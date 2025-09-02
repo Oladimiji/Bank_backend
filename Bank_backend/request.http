@@ -1,80 +1,75 @@
-### Register a new user
+### Variables
 @host = http://127.0.0.1:8000
+@access_token = YOUR_ACCESS_TOKEN_HERE
+@sender_user = sender_user
+@sender_password = your_password
+@receiver_account_number = YOUR_RECEIVER_ACCOUNT_NUMBER_HERE
+
+# ----------------- User Registration -----------------
+
+### Register a new user (Sender)
 POST {{host}}/api/register/
 Content-Type: application/json
 
 {
-    "username": "Noah",
-    "email": "test@example.com",
-    "password": "Temitayo"
+    "username": "{{sender_user}}",
+    "email": "sender@example.com",
+    "password": "{{sender_password}}"
 }
 
-### Get a JWT token for the new user
-@host = http://127.0.0.1:8000
+### Register a new user (Receiver)
+POST {{host}}/api/register/
+Content-Type: application/json
+
+{
+    "username": "receiver_user",
+    "email": "receiver@example.com",
+    "password": "your_password"
+}
+
+# ----------------- Authentication -----------------
+
+### Get a JWT token for the sender user
 POST {{host}}/api/token/
 Content-Type: application/json
 
 {
-    "username": "Ty",
+    "username": "Mj",
     "password": "Temitayo"
 }
 
-### Get a new refresh token
-@host = http://127.0.0.1:8000
-POST {{host}}/api/token/refresh/
-Content-Type: application/json
-
-{
-    "refresh": "YOUR_REFRESH_TOKEN_HERE"
-}
-
-
-### View the user's account details
-@host = http://127.0.0.1:8000
-@access_token = YOUR_ACCESS_TOKEN_HERE
-GET {{host}}/api/account/
-Authorization: Bearer {{access_token}}
-
+# ----------------- Account Actions -----------------
 
 ### Deposit money into the account
-@host = http://127.0.0.1:8000
-@access_token = YOUR_ACCESS_TOKEN_HERE
 POST {{host}}/api/deposit/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjU1OTM2LCJpYXQiOjE3NTY2NTU2MzYsImp0aSI6Ijg4ZGQzZWExYmI1MzRjMjk5Yjg3Y2Y5YjBmNTVkNGFjIiwidXNlcl9pZCI6IjQifQ.RDlYlsxDpoJOYVUVH7_KbmZatxc0Mu_S7MhYDyi_njU
+Authorization: Bearer 
 
 {
-    "amount": 500.00,
+    "amount": 5000.00,
     "description": "Initial deposit"
 }
 
-
-### View account balance after deposit
+### View account details
 GET {{host}}/api/account/
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjQ5OTU2LCJpYXQiOjE3NTY2NDk2NTYsImp0aSI6ImQ1ZWEyZWI3N2QxMzQ3NmNiNzMxMWZkYTczNDk0MzZjIiwidXNlcl9pZCI6IjEifQ.ahsBgsUbWN-bgFpBmbu2jo-tqRnSGnUHspWOsx79lOM
+Authorization: Bearer {{access_token}}
 
 ### Withdraw money from the account
 POST {{host}}/api/withdrawal/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjQ5OTU2LCJpYXQiOjE3NTY2NDk2NTYsImp0aSI6ImQ1ZWEyZWI3N2QxMzQ3NmNiNzMxMWZkYTczNDk0MzZjIiwidXNlcl9pZCI6IjEifQ.ahsBgsUbWN-bgFpBmbu2jo-tqRnSGnUHspWOsx79lOM
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NzMyNzczLCJpYXQiOjE3NTY3MzI0NzMsImp0aSI6ImNhY2I2NjkzNTMwMzRkODJhOWY3ZjUwYWRjOGM4MTY3IiwidXNlcl9pZCI6IjQifQ.FsCQ7DT58pqZ5dZCtqZAz77ELkTGXGwRfK_ukUUmk5E
 
 {
-    "amount": 50.00,
+    "amount": 500.00,
     "description": "Weekly groceries"
 }
 
-### View account balance after withdrawal
-GET {{host}}/api/account/
-Authorization: Bearer 
-
+# ----------------- Transactions -----------------
 
 ### Transfer money to another account
-@host = http://127.0.0.1:8000
-@sender_token = YOUR_SENDER_TOKEN_HERE
-@receiver_account_number = 58290706-a9ef-475e-93cb-d7c52b396e9b
 POST {{host}}/api/transfer/
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzU2NjU1OTM2LCJpYXQiOjE3NTY2NTU2MzYsImp0aSI6Ijg4ZGQzZWExYmI1MzRjMjk5Yjg3Y2Y5YjBmNTVkNGFjIiwidXNlcl9pZCI6IjQifQ.RDlYlsxDpoJOYVUVH7_KbmZatxc0Mu_S7MhYDyi_njU
+Authorization: Bearer {{access_token}}
 
 {
     "receiver_account_number": "{{receiver_account_number}}",
@@ -82,27 +77,10 @@ Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiY
     "description": "Transfer to friend"
 }
 
-### View sender/receiver balance after debit/credit
-GET {{host}}/api/account/
-Authorization: Bearer
+### View all transactions for the user
+GET {{host}}/api/transactions/
+Authorization: Bearer 
 
-
-### Register the Sender User
-POST http://127.0.0.1:8000/api/register/
-Content-Type: application/json
-
-{
-    "username": "Mj",
-    "email": "sender@example.com",
-    "password": "Temitayo"
-}
-
-### Register the Receiver User
-POST http://127.0.0.1:8000/api/register/
-Content-Type: application/json
-
-{
-    "username": "Ty",
-    "email": "receiver@example.com",
-    "password": "Temitayo"
-}
+### View only deposit transactions
+GET {{host}}/api/transactions/?transaction_type=deposit
+Authorization: Bearer 
